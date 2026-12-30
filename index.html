@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnova | Learn. Teach. Level Up.</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --wine: #5b172b;
+    --burgundy: #76243c;
+    --gold: #d6ae65;
+    --beige: #eadcc5;
+    --cream: #f8f0e4;
+    --dark: #160d12;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Times New Roman", serif;
+    color: var(--cream);
+    background: var(--dark);
+    overflow-x: hidden;
+}
+
+/* SHARED BACKGROUND IMAGE */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("https://i.pinimg.com/1200x/e9/4c/40/e94c403f8a088572cea1cc3c29dbce31.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        rgba(18, 8, 13, 0.88),
+        rgba(54, 16, 29, 0.66),
+        rgba(18, 8, 13, 0.86)
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1200px, 94%);
+    height: 76px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(25, 13, 19, 0.76);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(234, 220, 197, 0.16);
+    border-radius: 15px;
+    z-index: 1000;
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--cream);
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: -1px;
+    font-style: italic;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #e8d8c5;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-outline {
+    border: 1px solid rgba(234, 220, 197, 0.5);
+    color: var(--cream);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: #25131a;
+    border: 1px solid var(--gold);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(214, 174, 101, 0.18);
+}
+
+/* COMMON */
+section {
+    width: min(1120px, 90%);
+    margin: auto;
+    scroll-margin-top: 120px;
+}
+
+.eyebrow {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: clamp(35px, 5vw, 52px);
+    font-weight: normal;
+    line-height: 1.12;
+    color: var(--cream);
+}
+
+.section-description {
+    color: #c8b8aa;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 620px;
+    margin-top: 20px;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    padding-top: 150px;
+    padding-bottom: 90px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: 1.04;
+    font-weight: normal;
+    letter-spacing: -2px;
+    max-width: 650px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-description {
+    font-size: 18px;
+    color: #d0c0b3;
+    line-height: 1.8;
+    margin-top: 25px;
+    max-width: 510px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.hero-note {
+    margin-top: 30px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    color: #bca99b;
+    letter-spacing: 1px;
+}
+
+/* LEARNOVA INTRODUCTION CARD - NO FAKE VALUES */
+.intro-card {
+    background: rgba(34, 17, 25, 0.77);
+    border: 1px solid rgba(214, 174, 101, 0.38);
+    border-radius: 18px;
+    padding: 35px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+    max-width: 390px;
+    width: 100%;
+    justify-self: end;
+}
+
+.intro-symbol {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8c4151, #d6ae65);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.intro-card h2 {
+    font-size: 30px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.intro-card h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.intro-card p {
+    color: #c8b8aa;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.intro-divider {
+    height: 1px;
+    background: rgba(214,174,101,0.35);
+    margin: 25px 0;
+}
+
+.intro-highlight {
+    color: var(--gold);
+    font-size: 16px;
+    font-style: italic;
+}
+
+/* FEATURES */
+.features-section {
+    padding-top: 110px;
+    padding-bottom: 120px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 50px;
+}
+
+.feature-card {
+    padding: 28px 24px;
+    background: rgba(32, 17, 23, 0.72);
+    border: 1px solid rgba(234,220,197,0.14);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(214,174,101,0.55);
+}
+
+.feature-icon {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 23px;
+    font-weight: normal;
+    color: var(--cream);
+}
+
+.feature-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #c3b3a6;
+    margin-top: 12px;
+}
+
+/* HOW IT WORKS */
+.how-section {
+    padding: 100px 0;
+    border-top: 1px solid rgba(234,220,197,0.12);
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.step {
+    padding: 25px 0;
+    border-top: 1px solid rgba(214,174,101,0.55);
+}
+
+.step-number {
+    font-size: 40px;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 22px;
+}
+
+.step h3 {
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.step p {
+    color: #c3b3a6;
+    line-height: 1.7;
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+/* ABOUT */
+.about-section {
+    padding: 100px 0 120px;
+    border-top: 1px solid rgba(234,220,197,0.12);
+}
+
+.about-panel {
+    padding: 55px;
+    background: rgba(35, 17, 25, 0.75);
+    border: 1px solid rgba(214,174,101,0.3);
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+}
+
+.about-panel h2 {
+    font-size: clamp(35px, 5vw, 50px);
+    font-weight: normal;
+    max-width: 750px;
+    line-height: 1.2;
+}
+
+.about-panel h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.about-panel p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #cbbbad;
+    max-width: 750px;
+    margin-top: 22px;
+}
+
+/* CTA */
+.cta-section {
+    padding: 60px 0 120px;
+}
+
+.cta-panel {
+    text-align: center;
+    padding: 65px 25px;
+    background: linear-gradient(
+        135deg,
+        rgba(100,31,52,0.85),
+        rgba(35,16,25,0.91)
+    );
+    border: 1px solid rgba(214,174,101,0.38);
+    border-radius: 15px;
+}
+
+.cta-panel h2 {
+    font-size: clamp(35px, 5vw, 48px);
+    font-weight: normal;
+}
+
+.cta-panel p {
+    color: #e0cabb;
+    font-size: 17px;
+    margin: 18px auto 28px;
+}
+
+/* FOOTER */
+footer {
+    border-top: 1px solid rgba(234,220,197,0.14);
+    padding: 30px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: #bba99a;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+}
+
+.footer-logo {
+    color: var(--cream);
+    font-family: "Times New Roman", serif;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.footer-logo span {
+    color: var(--gold);
+}
+
+/* REVEAL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .intro-card {
+        justify-self: start;
+        max-width: 450px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        padding: 0 15px;
+        height: 65px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .nav-actions {
+        gap: 7px;
+    }
+
+    .nav-actions .btn {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .hero {
+        padding-top: 135px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .features-grid,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .about-panel {
+        padding: 30px 22px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="#home" class="logo">Learnova<span>.</span></a>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#about">About</a>
+    </div>
+
+    <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-gold">Join Now</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-content reveal">
+
+        <div class="eyebrow">A New Era of Student Learning</div>
+
+        <h1>
+            Knowledge is Power.
+            <span>Sharing is Growth.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover your strengths, share what you know,
+            learn from fellow students and turn every learning
+            milestone into a new achievement.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="register.html" class="btn btn-gold">
+                Begin Your Journey →
+            </a>
+
+            <a href="#how" class="btn btn-outline">
+                Explore Learnova
+            </a>
+        </div>
+
+        <div class="hero-note">
+            LEARN TOGETHER · GROW TOGETHER · ACHIEVE TOGETHER
+        </div>
+
+    </div>
+
+    <!-- GENERAL INTRODUCTION - NO PREDEFINED STATISTICS -->
+    <div class="intro-card reveal">
+
+        <div class="intro-symbol">✦</div>
+
+        <h2>
+            Your Skills.<br>
+            <span>Your Opportunities.</span>
+        </h2>
+
+        <p>
+            Every student has something valuable to share.
+            Discover your talents, connect with fellow learners
+            and become part of a community built around knowledge.
+        </p>
+
+        <div class="intro-divider"></div>
+
+        <div class="intro-highlight">
+            ✧ Learn something new. Teach something meaningful.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+
+    <div class="reveal">
+        <div class="eyebrow">What Makes Us Different</div>
+
+        <h2 class="section-title">
+            Learning Beyond <i>Classrooms.</i>
+        </h2>
+
+        <p class="section-description">
+            A collaborative learning ecosystem where every student
+            has something to teach and something new to discover.
+        </p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">✧</div>
+            <h3>Skill Discovery</h3>
+            <p>
+                Identify your strengths and discover topics
+                you want to master.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">♧</div>
+            <h3>Peer Teaching</h3>
+            <p>
+                Become a tutor in your strongest subjects
+                and help fellow learners.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">◈</div>
+            <h3>Skill Coins</h3>
+            <p>
+                Earn coins by attending sessions, completing
+                tests and helping others.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">⌁</div>
+            <h3>Daily Streaks</h3>
+            <p>
+                Build consistent learning habits and maintain
+                your daily learning streak.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">♛</div>
+            <h3>Achievements</h3>
+            <p>
+                Unlock badges, collect XP and celebrate
+                every learning milestone.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">▤</div>
+            <h3>Course Collection</h3>
+            <p>
+                Use your earned coins to unlock learning
+                resources and courses.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+
+    <div class="reveal">
+
+        <div class="eyebrow">Simple. Collaborative. Rewarding.</div>
+
+        <h2 class="section-title">
+            Your Journey in <i>Three Steps.</i>
+        </h2>
+
+    </div>
+
+    <div class="steps">
+
+        <div class="step reveal">
+            <div class="step-number">01</div>
+
+            <h3>Discover Your Skills</h3>
+
+            <p>
+                Register, explore subjects and identify the skills
+                you can teach or want to learn.
+            </p>
+        </div>
+
+        <div class="step reveal">
+            <div class="step-number">02</div>
+
+            <h3>Connect & Learn</h3>
+
+            <p>
+                Find suitable verified student tutors, schedule
+                sessions and learn together at comfortable timings.
+            </p>
+        </div>
+
+        <div class="step reveal">
+            <div class="step-number">03</div>
+
+            <h3>Earn & Level Up</h3>
+
+            <p>
+                Complete learning activities, earn rewards,
+                maintain streaks and unlock achievements.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+
+    <div class="about-panel reveal">
+
+        <div class="eyebrow">The Idea Behind Learnova</div>
+
+        <h2>
+            Everyone is a learner.
+            <span>Everyone can be a teacher.</span>
+        </h2>
+
+        <p>
+            Learnova transforms traditional student learning into
+            a collaborative experience. Students can share their
+            knowledge, learn from verified peer tutors, manage
+            comfortable session schedules and grow through a
+            rewarding learning journey.
+        </p>
+
+        <p>
+            Because knowledge becomes more powerful when it is shared.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+
+    <div class="cta-panel reveal">
+
+        <div class="eyebrow">Your Next Chapter Starts Here</div>
+
+        <h2>Ready to Level Up Your Learning?</h2>
+
+        <p>
+            Share your knowledge. Discover new skills.
+            Become part of the Learnova community.
+        </p>
+
+        <a href="register.html" class="btn btn-gold">
+            Join Learnova →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-logo">
+        Learnova<span>.</span>
+    </div>
+
+    <p>Learn. Teach. Level Up.</p>
+
+    <p>© 2026 Learnova. All rights reserved.</p>
+
+</footer>
+
+<script>
+
+/* SMOOTH SCROLLING */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", function(e) {
+
+        const target = document.querySelector(
+            this.getAttribute("href")
+        );
+
+        if (target) {
+            e.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+    });
+
+});
+
+/* REVEAL ANIMATION */
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>

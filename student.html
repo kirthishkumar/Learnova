@@ -1,0 +1,1434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnova | Student Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --wine: #5b172b;
+    --burgundy: #76243c;
+    --gold: #d6ae65;
+    --beige: #eadcc5;
+    --cream: #f8f0e4;
+    --dark: #160d12;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", serif;
+    color: var(--cream);
+    background: var(--dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("https://i.pinimg.com/1200x/e9/4c/40/e94c403f8a088572cea1cc3c29dbce31.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(110deg,
+        rgba(18, 8, 13, 0.88),
+        rgba(54, 16, 29, 0.66),
+        rgba(18, 8, 13, 0.86));
+    z-index: -1;
+    pointer-events: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.navbar {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1200px, 94%);
+    height: 76px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(25, 13, 19, 0.76);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(234, 220, 197, 0.16);
+    border-radius: 15px;
+    z-index: 1000;
+}
+
+.logo {
+    color: var(--cream);
+    font-size: 32px;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: "DM Sans", sans-serif;
+}
+
+.portal-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.profile-btn, .menu-btn {
+    border: 1px solid rgba(214,174,101,.4);
+    background: rgba(214,174,101,.12);
+    color: var(--gold);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 17px;
+}
+
+.menu-btn {
+    display: none;
+    border-radius: 10px;
+}
+
+.layout {
+    width: min(1200px, 94%);
+    margin: 115px auto 35px;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.sidebar, .panel {
+    background: rgba(25, 13, 19, .78);
+    border: 1px solid rgba(234,220,197,.15);
+    backdrop-filter: blur(16px);
+    border-radius: 17px;
+}
+
+.sidebar {
+    padding: 22px 15px;
+    position: sticky;
+    top: 110px;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+}
+
+.user-card {
+    text-align: center;
+    padding: 8px 5px 22px;
+    border-bottom: 1px solid rgba(234,220,197,.14);
+    margin-bottom: 18px;
+}
+
+.avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--burgundy));
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 25px;
+    margin: 0 auto 10px;
+}
+
+.user-card h3 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.user-card p {
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+}
+
+.nav-links {
+    display: grid;
+    gap: 5px;
+}
+
+.nav-links button {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: rgba(248,240,228,.75);
+    padding: 12px 13px;
+    border-radius: 9px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    transition: .2s;
+}
+
+.nav-links button i {
+    width: 17px;
+    color: var(--gold);
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+    background: rgba(118,36,60,.48);
+    color: var(--cream);
+}
+
+.nav-links .logout {
+    color: #ef9b9b;
+    margin-top: 12px;
+}
+
+.main {
+    min-width: 0;
+}
+
+.page-section {
+    display: none;
+    animation: appear .25s ease;
+}
+
+.page-section.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome {
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.welcome h1 {
+    font-size: clamp(28px, 4vw, 39px);
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.welcome p {
+    color: rgba(248,240,228,.72);
+    font-size: 15px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    padding: 19px 15px;
+    background: rgba(91,23,43,.47);
+    border: 1px solid rgba(214,174,101,.22);
+    border-radius: 13px;
+    min-width: 0;
+}
+
+.stat-card i {
+    color: var(--gold);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    margin-bottom: 4px;
+}
+
+.stat-card p {
+    color: rgba(248,240,228,.65);
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+}
+
+.panel {
+    padding: 21px;
+    margin-bottom: 18px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.panel-heading h2 {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.panel-heading button,
+.primary-btn {
+    border: none;
+    background: var(--gold);
+    color: var(--dark);
+    border-radius: 7px;
+    padding: 9px 14px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.secondary-btn {
+    border: 1px solid rgba(214,174,101,.5);
+    background: rgba(214,174,101,.1);
+    color: var(--gold);
+    border-radius: 7px;
+    padding: 9px 13px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(234,220,197,.12);
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.item-info {
+    min-width: 0;
+}
+
+.item-info h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.item-info p {
+    color: rgba(248,240,228,.62);
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.action-group {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.action-group button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+}
+
+.accept {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.reject {
+    background: rgba(255,255,255,.1);
+    color: var(--cream);
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: rgba(214,174,101,.13);
+    color: var(--gold);
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 28px 10px;
+    color: rgba(248,240,228,.6);
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+}
+
+.empty-state i {
+    display: block;
+    font-size: 27px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.field label {
+    display: block;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    color: var(--gold);
+    margin-bottom: 7px;
+}
+
+.field input, .field select, .field textarea {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(234,220,197,.2);
+    border-radius: 8px;
+    color: var(--cream);
+    outline: none;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+}
+
+.field select option {
+    background: var(--dark);
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.subject-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.subject-tag {
+    padding: 9px 13px;
+    border: 1px solid rgba(214,174,101,.35);
+    border-radius: 20px;
+    color: var(--gold);
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+}
+
+.verification-box {
+    padding: 17px;
+    border: 1px solid rgba(214,174,101,.3);
+    border-radius: 12px;
+    background: rgba(91,23,43,.35);
+    margin-bottom: 15px;
+}
+
+.verification-box h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.verification-box p {
+    color: rgba(248,240,228,.7);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.progress-track {
+    height: 7px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.1);
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress-track span {
+    display: block;
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 470px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 10px;
+    border-bottom: 1px solid rgba(234,220,197,.13);
+}
+
+th {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+td {
+    color: rgba(248,240,228,.8);
+}
+
+.profile-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.detail-box {
+    padding: 15px;
+    background: rgba(91,23,43,.3);
+    border-radius: 9px;
+    border: 1px solid rgba(234,220,197,.1);
+}
+
+.detail-box small {
+    display: block;
+    color: var(--gold);
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    margin-bottom: 7px;
+}
+
+.detail-box strong {
+    font-size: 16px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.course-card {
+    padding: 18px;
+    background: rgba(91,23,43,.38);
+    border: 1px solid rgba(214,174,101,.2);
+    border-radius: 12px;
+}
+
+.course-card i {
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.course-card h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+.course-card p {
+    color: rgba(248,240,228,.65);
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 13px;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 1001;
+}
+
+.overlay.show {
+    display: block;
+}
+
+@media(max-width: 1050px) {
+    .layout {
+        grid-template-columns: 210px minmax(0,1fr);
+    }
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 768px) {
+    .navbar {
+        height: 65px;
+        padding: 0 16px;
+        top: 10px;
+    }
+    .logo { font-size: 27px; }
+    .portal-label { font-size: 9px; letter-spacing: 1px; }
+    .menu-btn { display: block; }
+    .nav-right { gap: 10px; }
+    .profile-btn { width: 37px; height: 37px; }
+    .layout {
+        display: block;
+        margin-top: 95px;
+    }
+    .sidebar {
+        position: fixed;
+        z-index: 1002;
+        top: 0;
+        left: 0;
+        height: 100dvh;
+        width: min(285px, 82%);
+        max-height: none;
+        border-radius: 0 15px 15px 0;
+        transform: translateX(-110%);
+        transition: transform .25s ease;
+        overflow-y: auto;
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 520px) {
+    .layout { width: 92%; }
+    .stats { gap: 9px; }
+    .stat-card { padding: 14px 11px; }
+    .stat-card h2 { font-size: 22px; }
+    .panel { padding: 16px; }
+    .welcome h1 { font-size: 29px; }
+    .form-grid, .profile-details { grid-template-columns: 1fr; }
+    .list-item { align-items: flex-start; flex-direction: column; }
+    .action-group { width: 100%; }
+    .course-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 360px) {
+    .portal-label { display: none; }
+    .stat-card p { font-size: 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <a href="index.html" class="logo">Learnova<span>.</span></a>
+
+    <div class="nav-right">
+        <span class="portal-label">STUDENT PORTAL</span>
+        <button class="profile-btn" onclick="showSection('profile')" aria-label="Profile">
+            <i class="fa-solid fa-user"></i>
+        </button>
+    </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="user-card">
+        <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+        <h3 id="sideName">Student</h3>
+        <p>LEARNOVA STUDENT</p>
+    </div>
+
+    <nav class="nav-links">
+        <button class="active" data-section="overview"><i class="fa-solid fa-house"></i> Overview</button>
+        <button data-section="learning"><i class="fa-solid fa-book-open"></i> My Learning</button>
+        <button data-section="tutors"><i class="fa-solid fa-chalkboard-user"></i> Explore Tutors</button>
+        <button data-section="sessions"><i class="fa-solid fa-calendar-check"></i> My Sessions</button>
+        <button data-section="schedule"><i class="fa-solid fa-calendar-days"></i> My Schedule</button>
+        <button data-section="tests"><i class="fa-solid fa-clipboard-check"></i> Skill Tests</button>
+        <button data-section="achievements"><i class="fa-solid fa-trophy"></i> Achievements</button>
+        <button data-section="leaderboard"><i class="fa-solid fa-ranking-star"></i> Leaderboard</button>
+        <button data-section="profile"><i class="fa-solid fa-user"></i> My Profile</button>
+        <button data-section="settings"><i class="fa-solid fa-gear"></i> Settings</button>
+        <button class="logout" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+<!-- OVERVIEW -->
+<section class="page-section active" id="overview">
+
+    <div class="welcome">
+        <div class="eyebrow">YOUR LEARNING SPACE</div>
+        <h1>Welcome, <span id="welcomeName">Student</span> 👋</h1>
+        <p>Learn something new today. Every step takes you forward.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <i class="fa-solid fa-book-open"></i>
+            <h2 id="courseCount">—</h2>
+            <p>ACTIVE COURSES</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-coins"></i>
+            <h2 id="coinCount">—</h2>
+            <p>MY COINS</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-fire"></i>
+            <h2 id="streakCount">—</h2>
+            <p>DAY STREAK</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-star"></i>
+            <h2 id="xpCount">—</h2>
+            <p>TOTAL XP</p>
+        </div>
+
+    </div>
+
+    <div class="content-grid">
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h2>Continue Learning</h2>
+                <button onclick="showSection('learning')">View All</button>
+            </div>
+
+            <div class="empty-state">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Your enrolled courses and learning progress will appear here.
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h2>Daily Quest</h2>
+            </div>
+
+            <div class="verification-box">
+                <h3>Complete Today's Learning Goal</h3>
+                <p>Attend a learning session or complete a skill test to earn experience points.</p>
+
+                <div class="progress-track">
+                    <span></span>
+                </div>
+
+                <span class="status">Quest progress will appear here</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h2>Upcoming Sessions</h2>
+            <button onclick="showSection('sessions')">View Sessions</button>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-calendar-check"></i>
+            Your upcoming tutor sessions will appear here.
+        </div>
+    </div>
+
+</section>
+
+<!-- MY LEARNING -->
+<section class="page-section" id="learning">
+
+    <div class="welcome">
+        <div class="eyebrow">YOUR EDUCATION</div>
+        <h1>My Learning</h1>
+        <p>Continue your courses and keep improving your skills.</p>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h2>My Enrolled Courses</h2>
+            <button onclick="showSection('tutors')">Explore Tutors</button>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-book-open"></i>
+            You have no courses displayed yet. Explore tutors to begin learning.
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h2>Learning Progress</h2>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-chart-line"></i>
+            Your course progress will be displayed here.
+        </div>
+    </div>
+
+</section>
+
+<!-- EXPLORE TUTORS -->
+<section class="page-section" id="tutors">
+
+    <div class="welcome">
+        <div class="eyebrow">FIND YOUR LEARNING PARTNER</div>
+        <h1>Explore Tutors</h1>
+        <p>Find verified student tutors who can help you learn better.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <h2>Find a Tutor</h2>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Search Subject</label>
+                <input type="text" id="searchSubject" placeholder="Example: Java, Mathematics">
+            </div>
+
+            <div class="field">
+                <label>Preferred Learning Mode</label>
+                <select id="learningMode">
+                    <option value="">Any mode</option>
+                    <option>Online</option>
+                    <option>Offline</option>
+                    <option>Both</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="primary-btn" onclick="searchTutors()">Search Tutors</button>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <h2>Available Tutors</h2>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-users"></i>
+            Verified tutors matching your interests will appear here.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SESSIONS -->
+<section class="page-section" id="sessions">
+
+    <div class="welcome">
+        <div class="eyebrow">YOUR LEARNING MEETINGS</div>
+        <h1>My Sessions</h1>
+        <p>Manage your tutor bookings and learning sessions.</p>
+    </div>
+
+    <div class="content-grid">
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h2>Upcoming Sessions</h2>
+            </div>
+
+            <div class="empty-state">
+                <i class="fa-solid fa-calendar-check"></i>
+                No upcoming sessions yet.
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h2>Pending Requests</h2>
+            </div>
+
+            <div class="empty-state">
+                <i class="fa-solid fa-hourglass-half"></i>
+                Your pending tutor requests will appear here.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h2>Session History</h2>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            Your completed sessions will appear here.
+        </div>
+    </div>
+
+</section>
+
+<!-- SCHEDULE -->
+<section class="page-section" id="schedule">
+
+    <div class="welcome">
+        <div class="eyebrow">PLAN YOUR LEARNING</div>
+        <h1>My Schedule</h1>
+        <p>Organise your learning time around your daily routine.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <h2>My Learning Availability</h2>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Select Date</label>
+                <input type="date" id="studyDate">
+            </div>
+
+            <div class="field">
+                <label>Preferred Day</label>
+                <select id="studyDay">
+                    <option value="">Select day</option>
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Available From</label>
+                <input type="time" id="studyStart">
+            </div>
+
+            <div class="field">
+                <label>Available Until</label>
+                <input type="time" id="studyEnd">
+            </div>
+
+        </div>
+
+        <button class="primary-btn" onclick="addStudyTime()">Save Availability</button>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <h2>My Preferred Timings</h2>
+        </div>
+
+        <div id="studyList" class="empty-state">
+            <i class="fa-solid fa-calendar-days"></i>
+            Add your available learning timings here.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILL TESTS -->
+<section class="page-section" id="tests">
+
+    <div class="welcome">
+        <div class="eyebrow">TEST YOUR KNOWLEDGE</div>
+        <h1>Skill Tests</h1>
+        <p>Challenge yourself and improve your knowledge through assessments.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <h2>Choose Your Assessment</h2>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Select Subject</label>
+                <select id="skillSubject">
+                    <option value="">Choose a subject</option>
+                    <option>Programming</option>
+                    <option>Java</option>
+                    <option>Python</option>
+                    <option>Web Development</option>
+                    <option>Mathematics</option>
+                    <option>Database Management</option>
+                    <option>Communication Skills</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Difficulty Level</label>
+                <select id="skillLevel">
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="primary-btn" onclick="startAssessment()">Start Assessment</button>
+
+    </div>
+
+    <div class="content-grid">
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h2>My Test Results</h2>
+            </div>
+
+            <div class="empty-state">
+                <i class="fa-solid fa-clipboard-check"></i>
+                Your assessment results will appear here.
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h2>Learning Rewards</h2>
+            </div>
+
+            <div class="verification-box">
+                <h3>Earn XP and Coins</h3>
+                <p>Complete assessments and learning activities to earn rewards.</p>
+                <span class="status">Rewards system pending integration</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="page-section" id="achievements">
+
+    <div class="welcome">
+        <div class="eyebrow">YOUR PROGRESS MATTERS</div>
+        <h1>Achievements</h1>
+        <p>Celebrate your learning milestones and keep moving forward.</p>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h2>My Badges</h2>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-medal"></i>
+            Your earned badges and achievements will appear here.
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h2>Learning Milestones</h2>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-flag-checkered"></i>
+            Your learning milestones will be displayed here.
+        </div>
+    </div>
+
+</section>
+
+<!-- LEADERBOARD -->
+<section class="page-section" id="leaderboard">
+
+    <div class="welcome">
+        <div class="eyebrow">LEARN AND GROW TOGETHER</div>
+        <h1>Leaderboard</h1>
+        <p>See how learners across Learnova are progressing.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <h2>Top Learners</h2>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-ranking-star"></i>
+            Learner rankings will appear here when the leaderboard is connected.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROFILE -->
+<section class="page-section" id="profile">
+
+    <div class="welcome">
+        <div class="eyebrow">YOUR ACCOUNT</div>
+        <h1>My Profile</h1>
+        <p>View your personal and academic information.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="profile-details">
+
+            <div class="detail-box">
+                <small>FULL NAME</small>
+                <strong id="profileName">Not connected</strong>
+            </div>
+
+            <div class="detail-box">
+                <small>EMAIL</small>
+                <strong id="profileEmail">Not connected</strong>
+            </div>
+
+            <div class="detail-box">
+                <small>COLLEGE</small>
+                <strong id="profileCollege">Not connected</strong>
+            </div>
+
+            <div class="detail-box">
+                <small>DEPARTMENT</small>
+                <strong id="profileDepartment">Not connected</strong>
+            </div>
+
+            <div class="detail-box">
+                <small>YEAR</small>
+                <strong id="profileYear">Not connected</strong>
+            </div>
+
+            <div class="detail-box">
+                <small>ROLE</small>
+                <strong>Student</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+<section class="page-section" id="settings">
+
+    <div class="welcome">
+        <div class="eyebrow">YOUR PREFERENCES</div>
+        <h1>Settings</h1>
+        <p>Manage your Learnova account preferences.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <h2>Account Settings</h2>
+        </div>
+
+        <div class="list-item">
+            <div class="item-info">
+                <h3>Profile Information</h3>
+                <p>View your personal and academic details.</p>
+            </div>
+
+            <button class="secondary-btn" onclick="showSection('profile')">
+                View Profile
+            </button>
+        </div>
+
+        <div class="list-item">
+            <div class="item-info">
+                <h3>Logout</h3>
+                <p>Sign out from your student account.</p>
+            </div>
+
+            <button class="secondary-btn" onclick="logout()">
+                Logout
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+</div>
+
+<script>
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const menuBtn = document.getElementById("menuBtn");
+
+function openMenu() {
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+    menuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+    document.body.style.overflow = "hidden";
+}
+
+function closeMenu() {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    document.body.style.overflow = "";
+}
+
+menuBtn.addEventListener("click", () => {
+    sidebar.classList.contains("open") ? closeMenu() : openMenu();
+});
+
+overlay.addEventListener("click", closeMenu);
+
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeMenu();
+});
+
+// Dashboard navigation
+function showSection(sectionId) {
+
+    document.querySelectorAll(".page-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.querySelectorAll(".nav-links button[data-section]").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    const target = document.getElementById(sectionId);
+
+    if (!target) return;
+
+    target.classList.add("active");
+
+    const navButton = document.querySelector(
+        '.nav-links button[data-section="' + sectionId + '"]'
+    );
+
+    if (navButton) {
+        navButton.classList.add("active");
+    }
+
+    closeMenu();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+document.querySelectorAll(".nav-links button[data-section]").forEach(button => {
+    button.addEventListener("click", () => {
+        showSection(button.dataset.section);
+    });
+});
+
+// Load registered student information
+function loadStudentProfile() {
+
+    let user = null;
+
+    try {
+        user = JSON.parse(localStorage.getItem("learnovaUser") || "null");
+    } catch (error) {
+        user = null;
+    }
+
+    if (!user) return;
+
+    const name = user.fullName || user.name || "Student";
+
+    document.getElementById("sideName").textContent = name;
+    document.getElementById("welcomeName").textContent = name;
+
+    document.getElementById("profileName").textContent = name;
+    document.getElementById("profileEmail").textContent = user.email || "Not provided";
+    document.getElementById("profileCollege").textContent = user.college || "Not provided";
+    document.getElementById("profileDepartment").textContent = user.department || "Not provided";
+    document.getElementById("profileYear").textContent = user.year || "Not provided";
+}
+
+// Tutor search placeholder
+function searchTutors() {
+
+    const subject = document.getElementById("searchSubject").value.trim();
+    const mode = document.getElementById("learningMode").value;
+
+    if (!subject) {
+        alert("Please enter a subject to search.");
+        return;
+    }
+
+    alert(
+        "Tutor search for " + subject +
+        (mode ? " in " + mode + " mode" : "") +
+        " will be connected to the backend."
+    );
+}
+
+// Skill assessment placeholder
+function startAssessment() {
+
+    const subject = document.getElementById("skillSubject").value;
+    const level = document.getElementById("skillLevel").value;
+
+    if (!subject) {
+        alert("Please select a subject first.");
+        return;
+    }
+
+    alert(
+        subject + " assessment at " + level +
+        " level will be available after backend integration."
+    );
+}
+
+// Add preferred study timings in frontend preview
+function addStudyTime() {
+
+    const date = document.getElementById("studyDate").value;
+    const day = document.getElementById("studyDay").value;
+    const start = document.getElementById("studyStart").value;
+    const end = document.getElementById("studyEnd").value;
+
+    if (!date || !day || !start || !end) {
+        alert("Please fill in all schedule details.");
+        return;
+    }
+
+    if (start >= end) {
+        alert("The end time must be later than the start time.");
+        return;
+    }
+
+    const container = document.getElementById("studyList");
+
+    if (container.classList.contains("empty-state")) {
+        container.classList.remove("empty-state");
+        container.innerHTML = "";
+    }
+
+    const item = document.createElement("div");
+    item.className = "list-item";
+
+    const info = document.createElement("div");
+    info.className = "item-info";
+
+    const heading = document.createElement("h3");
+    heading.textContent = day + " · " + date;
+
+    const description = document.createElement("p");
+    description.textContent = start + " – " + end;
+
+    info.append(heading, description);
+
+    const remove = document.createElement("button");
+    remove.className = "secondary-btn";
+    remove.textContent = "Remove";
+
+    remove.addEventListener("click", () => {
+        item.remove();
+
+        if (!container.children.length) {
+            container.classList.add("empty-state");
+            container.innerHTML =
+                '<i class="fa-solid fa-calendar-days"></i> Add your available learning timings here.';
+        }
+    });
+
+    item.append(info, remove);
+    container.appendChild(item);
+
+    document.getElementById("studyDate").value = "";
+    document.getElementById("studyDay").value = "";
+    document.getElementById("studyStart").value = "";
+    document.getElementById("studyEnd").value = "";
+}
+
+// Logout
+function logout() {
+    localStorage.removeItem("learnovaToken");
+    localStorage.removeItem("learnovaUser");
+    window.location.href = "login.html";
+}
+
+document.getElementById("logoutBtn").addEventListener("click", logout);
+
+loadStudentProfile();
+
+</script>
+
+</body>
+</html>

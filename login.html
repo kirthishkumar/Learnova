@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnova | Login</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --wine: #5b172b;
+    --burgundy: #76243c;
+    --gold: #d6ae65;
+    --beige: #eadcc5;
+    --cream: #f8f0e4;
+    --dark: #160d12;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Times New Roman", serif;
+    color: var(--cream);
+    background: var(--dark);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("https://i.pinimg.com/1200x/e9/4c/40/e94c403f8a088572cea1cc3c29dbce31.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        rgba(18, 8, 13, 0.88),
+        rgba(54, 16, 29, 0.66),
+        rgba(18, 8, 13, 0.86)
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+.navbar {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1200px, 94%);
+    height: 76px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(25, 13, 19, 0.76);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(234, 220, 197, 0.16);
+    border-radius: 15px;
+    z-index: 1000;
+}
+
+.logo {
+    color: var(--cream);
+    font-size: 32px;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-link {
+    color: var(--beige);
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 125px 20px 45px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 38px;
+    background: rgba(25, 13, 19, 0.86);
+    border: 1px solid rgba(214, 174, 101, 0.35);
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.heading .small {
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.heading h1 {
+    font-size: 37px;
+    margin: 10px 0;
+    font-style: italic;
+}
+
+.heading p {
+    color: var(--beige);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.role-title {
+    color: var(--beige);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.role-switch {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.06);
+    margin-bottom: 25px;
+}
+
+.role-switch button {
+    padding: 12px 5px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--beige);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.role-switch button.active {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    color: var(--beige);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 15px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(234,220,197,0.2);
+    border-radius: 9px;
+    outline: none;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+}
+
+input:focus {
+    border-color: var(--gold);
+}
+
+input::placeholder {
+    color: rgba(234,220,197,0.48);
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 65px;
+}
+
+.show-btn {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+}
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 5px 0 23px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--beige);
+    margin: 0;
+}
+
+.remember input {
+    width: auto;
+    accent-color: var(--gold);
+}
+
+.form-options a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: var(--beige);
+    transform: translateY(-2px);
+}
+
+.login-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.message {
+    display: none;
+    margin-top: 15px;
+    padding: 11px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.message.error {
+    display: block;
+    color: #ffd6d6;
+    background: rgba(160, 30, 50, 0.2);
+}
+
+.message.success {
+    display: block;
+    color: #d8f5dc;
+    background: rgba(40, 130, 70, 0.2);
+}
+
+.register-text {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--beige);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+}
+
+.register-text a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.security-note {
+    display: none;
+    text-align: center;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    margin: -7px 0 17px;
+}
+
+@media(max-width: 500px) {
+    .login-card {
+        padding: 27px 21px;
+    }
+
+    .heading h1 {
+        font-size: 31px;
+    }
+
+    .navbar {
+        padding: 0 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">Learnova<span>.</span></a>
+    <a href="index.html" class="nav-link">← Back to Home</a>
+</nav>
+
+<main>
+<section class="login-card">
+
+    <div class="heading">
+        <div class="small">WELCOME TO LEARNOVA</div>
+        <h1>Sign In</h1>
+        <p>Choose your role and continue your learning journey.</p>
+    </div>
+
+    <div class="role-title">Select your role</div>
+
+    <div class="role-switch">
+        <button type="button" class="active" data-role="STUDENT">Student</button>
+        <button type="button" data-role="TUTOR">Tutor</button>
+        <button type="button" data-role="ADMIN">Admin</button>
+    </div>
+
+    <div class="security-note" id="securityNote">
+        <span>♙</span> Restricted administrator access
+    </div>
+
+    <form id="loginForm">
+
+        <div class="form-group" id="accessGroup" style="display:none;">
+            <label for="accessId">Admin Access ID</label>
+            <input type="text" id="accessId"
+                   placeholder="Enter your admin access ID"
+                   autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email ID</label>
+            <input type="email" id="email"
+                   placeholder="Enter your registered email"
+                   autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+                <input type="password" id="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required minlength="8">
+                <button type="button" class="show-btn" id="showPassword">
+                    Show
+                </button>
+            </div>
+        </div>
+
+        <div class="form-options">
+            <label class="remember">
+                <input type="checkbox" id="remember">
+                Remember me
+            </label>
+            <a href="forgot-password.html">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+            Login as Student
+        </button>
+
+        <div class="message" id="message"></div>
+
+    </form>
+
+    <div class="register-text" id="registerText">
+        Don't have an account?
+        <a href="register.html">Create Account</a>
+    </div>
+
+</section>
+</main>
+
+<script>
+const API_BASE = "http://localhost:8080";
+
+let selectedRole = "STUDENT";
+
+const roleButtons = document.querySelectorAll(".role-switch button");
+const loginBtn = document.getElementById("loginBtn");
+const accessGroup = document.getElementById("accessGroup");
+const accessId = document.getElementById("accessId");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
+const securityNote = document.getElementById("securityNote");
+const registerText = document.getElementById("registerText");
+
+function updateMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+function updateButton() {
+    loginBtn.textContent = "Login as " +
+        selectedRole.charAt(0) +
+        selectedRole.slice(1).toLowerCase();
+}
+
+roleButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        roleButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        selectedRole = button.dataset.role;
+
+        const isAdmin = selectedRole === "ADMIN";
+
+        accessGroup.style.display = isAdmin ? "block" : "none";
+        accessId.required = isAdmin;
+
+        securityNote.style.display = isAdmin ? "block" : "none";
+        registerText.style.display = isAdmin ? "none" : "block";
+
+        if (!isAdmin) {
+            accessId.value = "";
+        }
+
+        updateButton();
+
+        message.className = "message";
+        message.textContent = "";
+    });
+});
+
+document.getElementById("showPassword").addEventListener("click", function() {
+    const isPassword = password.type === "password";
+    password.type = isPassword ? "text" : "password";
+    this.textContent = isPassword ? "Hide" : "Show";
+});
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const userPassword = password.value;
+    const remember = document.getElementById("remember").checked;
+
+    message.className = "message";
+    message.textContent = "";
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = "Verifying...";
+
+    const endpoint = selectedRole === "ADMIN"
+        ? "/api/admin/auth/login"
+        : "/api/auth/login";
+
+    const requestData = {
+        email: email,
+        password: userPassword
+    };
+
+    if (selectedRole === "ADMIN") {
+        requestData.accessId = accessId.value.trim();
+    } else {
+        requestData.role = selectedRole;
+    }
+
+    try {
+
+        const response = await fetch(API_BASE + endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(requestData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Invalid login credentials.");
+        }
+
+        if (!data.token || !data.user) {
+            throw new Error("Invalid response received from server.");
+        }
+
+        const actualRole = String(data.user.role || "").toUpperCase();
+
+        if (actualRole !== selectedRole) {
+            throw new Error("Your account role does not match the selected role.");
+        }
+
+        const storage = remember ? localStorage : sessionStorage;
+
+        const tokenKey = selectedRole === "ADMIN"
+            ? "learnovaAdminToken"
+            : "learnovaToken";
+
+        const userKey = selectedRole === "ADMIN"
+            ? "learnovaAdminUser"
+            : "learnovaUser";
+
+        // Clear previous login for this role from both stores.
+        localStorage.removeItem(tokenKey);
+        sessionStorage.removeItem(tokenKey);
+        localStorage.removeItem(userKey);
+        sessionStorage.removeItem(userKey);
+
+        storage.setItem(tokenKey, data.token);
+        storage.setItem(userKey, JSON.stringify(data.user));
+
+        updateMessage("Login successful! Redirecting...", "success");
+
+        const dashboards = {
+            STUDENT: "student.html",
+            TUTOR: "tutor.html",
+            ADMIN: "admin.html"
+        };
+
+        window.location.href = dashboards[actualRole];
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        updateMessage(
+            error.message === "Failed to fetch"
+                ? "Unable to connect to the backend. Check that Spring Boot is running on port 8080."
+                : error.message,
+            "error"
+        );
+
+    } finally {
+
+        loginBtn.disabled = false;
+        updateButton();
+
+    }
+});
+</script>
+
+</body>
+</html>

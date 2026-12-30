@@ -1,0 +1,894 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnova | Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --wine: #5b172b;
+    --burgundy: #76243c;
+    --gold: #d6ae65;
+    --beige: #eadcc5;
+    --cream: #f8f0e4;
+    --dark: #160d12;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", serif;
+    color: var(--cream);
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(22,13,18,.84), rgba(22,13,18,.90)),
+        url("https://i.pinimg.com/1200x/e9/4c/40/e94c403f8a088572cea1cc3c29dbce31.jpg")
+        center/cover fixed no-repeat;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 76px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(22,13,18,.78);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(214,174,101,.2);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 30px;
+    font-style: italic;
+    font-weight: bold;
+    color: var(--cream);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--beige);
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.login-btn {
+    padding: 10px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    color: var(--gold) !important;
+}
+
+/* MAIN */
+
+.main {
+    min-height: 100vh;
+    padding: 115px 20px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 590px;
+    padding: 38px;
+    background: rgba(35,17,25,.91);
+    border: 1px solid rgba(214,174,101,.35);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.heading .tag {
+    color: var(--gold);
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.heading h1 {
+    font-size: 34px;
+    margin: 9px 0;
+    font-weight: normal;
+}
+
+.heading p {
+    color: #c9b8aa;
+    font-size: 15px;
+}
+
+/* ROLE SELECTION */
+
+.role-title {
+    text-align: center;
+    font-size: 19px;
+    margin-bottom: 17px;
+    color: var(--beige);
+}
+
+.role-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 27px;
+}
+
+.role-option {
+    padding: 17px 8px;
+    text-align: center;
+    border: 1px solid rgba(214,174,101,.35);
+    border-radius: 8px;
+    background: rgba(255,255,255,.035);
+    cursor: pointer;
+    transition: .3s;
+    color: var(--beige);
+}
+
+.role-option:hover,
+.role-option.active {
+    background: var(--burgundy);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.role-option .symbol {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.role-option strong {
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.role-option small {
+    display: block;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    margin-top: 5px;
+    color: #d2c0b4;
+}
+
+/* FORM */
+
+.form-section {
+    display: none;
+}
+
+.form-section.show {
+    display: block;
+    animation: appear .35s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-heading {
+    border-bottom: 1px solid rgba(214,174,101,.25);
+    padding-bottom: 13px;
+    margin-bottom: 22px;
+}
+
+.form-heading h2 {
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.form-heading p {
+    color: #c9b8aa;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    color: var(--beige);
+    margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 13px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(214,174,101,.25);
+    border-radius: 5px;
+    outline: none;
+    color: var(--cream);
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(214,174,101,.08);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a99a91;
+}
+
+select option {
+    background: var(--dark);
+    color: var(--cream);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.notice {
+    padding: 12px;
+    margin-bottom: 18px;
+    border-left: 3px solid var(--gold);
+    background: rgba(214,174,101,.08);
+    color: #d9cabb;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 5px;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: var(--beige);
+    transform: translateY(-2px);
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.back-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    background: transparent;
+    border: 1px solid rgba(214,174,101,.35);
+    border-radius: 5px;
+    color: var(--beige);
+    font-family: "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.bottom-text {
+    text-align: center;
+    margin-top: 23px;
+    color: #c9b8aa;
+    font-size: 14px;
+}
+
+.bottom-text a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+#message {
+    display: none;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 5px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#message.success {
+    display: block;
+    background: rgba(40,130,75,.18);
+    border: 1px solid #4b9b69;
+    color: #b8edc9;
+}
+
+#message.error {
+    display: block;
+    background: rgba(160,40,50,.18);
+    border: 1px solid #bd5963;
+    color: #ffc5c9;
+}
+
+@media(max-width:650px) {
+    .navbar {
+        padding: 0 5%;
+        height: 68px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a:not(.login-btn) {
+        display: none;
+    }
+
+    .register-card {
+        padding: 25px 18px;
+    }
+
+    .heading h1 {
+        font-size: 29px;
+    }
+
+    .role-options {
+        gap: 7px;
+    }
+
+    .role-option {
+        padding: 14px 4px;
+    }
+
+    .role-option strong {
+        font-size: 14px;
+    }
+
+    .role-option small {
+        font-size: 9px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+    <a href="index.html" class="logo">Learnova<span>.</span></a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#about">About</a>
+        <a href="login.html" class="login-btn">Login</a>
+    </div>
+</nav>
+
+
+<main class="main">
+
+<div class="register-card">
+
+    <div class="heading">
+        <div class="tag">WELCOME TO LEARNOVA</div>
+        <h1>Create Your Account</h1>
+        <p>Choose your role to begin your learning journey.</p>
+    </div>
+
+
+    <!-- STEP 1: ROLE SELECTION -->
+
+    <div id="roleSelection">
+
+        <h3 class="role-title">Select Your Role</h3>
+
+        <div class="role-options">
+
+            <div class="role-option" onclick="selectRole('STUDENT', this)">
+                <span class="symbol">🎓</span>
+                <strong>Student</strong>
+                <small>Learn new skills</small>
+            </div>
+
+            <div class="role-option" onclick="selectRole('TUTOR', this)">
+                <span class="symbol">📚</span>
+                <strong>Tutor</strong>
+                <small>Share your skills</small>
+            </div>
+
+            <div class="role-option" onclick="selectRole('ADMIN', this)">
+                <span class="symbol">🛡️</span>
+                <strong>Admin</strong>
+                <small>Manage Learnova</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STEP 2: REGISTRATION FORM -->
+
+    <div id="registrationSection" class="form-section">
+
+        <div class="form-heading">
+            <h2 id="formTitle">Student Registration</h2>
+            <p id="formDescription">Enter your details to create your account.</p>
+        </div>
+
+        <form id="registerForm">
+
+            <div class="form-grid">
+
+                <!-- ADMIN ACCESS ID -->
+
+                <div class="field full" id="accessIdField" style="display:none;">
+                    <label>ADMIN ACCESS ID *</label>
+                    <input
+                        type="password"
+                        id="accessId"
+                        placeholder="Enter your authorised Admin Access ID">
+                </div>
+
+
+                <!-- COMMON DETAILS -->
+
+                <div class="field full">
+                    <label>FULL NAME *</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="field full">
+                    <label>EMAIL ADDRESS *</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        required>
+                </div>
+
+
+                <!-- STUDENT AND TUTOR DETAILS -->
+
+                <div class="field" id="collegeField">
+                    <label>COLLEGE NAME *</label>
+                    <input
+                        type="text"
+                        id="college"
+                        placeholder="Enter your college">
+                </div>
+
+                <div class="field" id="departmentField">
+                    <label>DEPARTMENT *</label>
+                    <input
+                        type="text"
+                        id="department"
+                        placeholder="Eg. CSE, ECE">
+                </div>
+
+                <div class="field full" id="yearField">
+                    <label>YEAR OF STUDY *</label>
+                    <select id="year">
+                        <option value="">Select your year</option>
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+
+                <!-- TUTOR ONLY DETAILS -->
+
+                <div class="field full" id="subjectsField" style="display:none;">
+                    <label>SUBJECTS / SKILLS YOU CAN TEACH *</label>
+                    <textarea
+                        id="subjects"
+                        placeholder="Eg. Java, Python, Web Development, UI/UX"></textarea>
+                </div>
+
+                <div class="field full" id="experienceField" style="display:none;">
+                    <label>TEACHING EXPERIENCE</label>
+                    <input
+                        type="text"
+                        id="experience"
+                        placeholder="Eg. Beginner / 1 Year / 2 Years">
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="field">
+                    <label>PASSWORD *</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create password"
+                        minlength="8"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label>CONFIRM PASSWORD *</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm password"
+                        minlength="8"
+                        required>
+                </div>
+
+            </div>
+
+
+            <div class="notice" id="roleNotice">
+                Create your Learnova account and start learning.
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                CREATE ACCOUNT
+            </button>
+
+            <button type="button" class="back-btn" onclick="backToRoles()">
+                ← Change Role
+            </button>
+
+        </form>
+
+        <div id="message"></div>
+
+    </div>
+
+
+    <div class="bottom-text">
+        Already have an account?
+        <a href="login.html">Login here</a>
+    </div>
+
+</div>
+
+</main>
+
+
+<script>
+
+const API_BASE = "http://localhost:8080";
+
+let selectedRole = "";
+
+
+function selectRole(role, element) {
+
+    selectedRole = role;
+
+    document.querySelectorAll(".role-option").forEach(option => {
+        option.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    document.getElementById("roleSelection").style.display = "none";
+
+    const section = document.getElementById("registrationSection");
+    section.classList.add("show");
+
+    document.getElementById("registerForm").reset();
+
+    document.getElementById("message").style.display = "none";
+
+
+    const isAdmin = role === "ADMIN";
+    const isTutor = role === "TUTOR";
+    const isStudent = role === "STUDENT";
+
+
+    // Role-specific headings
+
+    document.getElementById("formTitle").textContent =
+        isAdmin ? "Admin Registration" :
+        isTutor ? "Tutor Registration" :
+        "Student Registration";
+
+    document.getElementById("formDescription").textContent =
+        isAdmin ? "Register with your authorised Admin Access ID." :
+        isTutor ? "Register to share your knowledge and skills." :
+        "Register to explore and learn new skills.";
+
+
+    // Admin access ID
+
+    document.getElementById("accessIdField").style.display =
+        isAdmin ? "block" : "none";
+
+    document.getElementById("accessId").required = isAdmin;
+
+
+    // College, department and year
+
+    ["collegeField", "departmentField", "yearField"].forEach(id => {
+        document.getElementById(id).style.display =
+            isAdmin ? "none" : "block";
+    });
+
+    document.getElementById("college").required = !isAdmin;
+    document.getElementById("department").required = !isAdmin;
+    document.getElementById("year").required = !isAdmin;
+
+
+    // Tutor-specific fields
+
+    document.getElementById("subjectsField").style.display =
+        isTutor ? "block" : "none";
+
+    document.getElementById("experienceField").style.display =
+        isTutor ? "block" : "none";
+
+    document.getElementById("subjects").required = isTutor;
+
+
+    // Role notices
+
+    document.getElementById("roleNotice").textContent =
+        isAdmin
+        ? "Admin accounts require a valid Access ID. Registration will only succeed when the backend authorises that ID."
+        : isTutor
+        ? "Tutor accounts are subject to skill verification and Admin approval before teaching access is granted."
+        : "Create your student account and begin your learning journey with Learnova.";
+
+    document.getElementById("submitBtn").textContent =
+        isAdmin ? "REGISTER AS ADMIN" :
+        isTutor ? "REGISTER AS TUTOR" :
+        "REGISTER AS STUDENT";
+}
+
+
+function backToRoles() {
+
+    document.getElementById("registrationSection").classList.remove("show");
+
+    document.getElementById("roleSelection").style.display = "block";
+
+    document.querySelectorAll(".role-option").forEach(option => {
+        option.classList.remove("active");
+    });
+
+    selectedRole = "";
+
+    document.getElementById("message").style.display = "none";
+}
+
+
+function showMessage(message, type) {
+
+    const box = document.getElementById("message");
+
+    box.textContent = message;
+    box.className = type;
+    box.style.display = "block";
+}
+
+
+// REGISTRATION SUBMISSION
+
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!selectedRole) {
+        showMessage("Please select your role first.", "error");
+        return;
+    }
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        showMessage("Passwords do not match.", "error");
+        return;
+    }
+
+    if (password.length < 8) {
+        showMessage("Password must contain at least 8 characters.", "error");
+        return;
+    }
+
+
+    const submitBtn = document.getElementById("submitBtn");
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "PLEASE WAIT...";
+
+
+    try {
+
+        let endpoint = "";
+        let body = {};
+
+
+        if (selectedRole === "ADMIN") {
+
+            endpoint = "/api/admin/auth/register";
+
+            body = {
+                fullName: fullName,
+                email: email,
+                password: password,
+                accessId: document.getElementById("accessId").value.trim()
+            };
+
+        } else {
+
+            endpoint = "/api/auth/register";
+
+            body = {
+                fullName: fullName,
+                email: email,
+                password: password,
+                role: selectedRole,
+                college: document.getElementById("college").value.trim(),
+                department: document.getElementById("department").value.trim(),
+                year: document.getElementById("year").value
+            };
+
+
+            if (selectedRole === "TUTOR") {
+
+                const subjectsText =
+                    document.getElementById("subjects").value.trim();
+
+                body.subjects = subjectsText
+                    .split(",")
+                    .map(subject => subject.trim())
+                    .filter(subject => subject.length > 0);
+
+                body.experience =
+                    document.getElementById("experience").value.trim();
+            }
+
+        }
+
+
+        const response = await fetch(API_BASE + endpoint, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(body)
+
+        });
+
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                data.error ||
+                "Registration failed. Please check your details."
+            );
+
+        }
+
+
+        showMessage(
+            data.message || "Registration successful! Redirecting to login...",
+            "success"
+        );
+
+        document.getElementById("registerForm").reset();
+
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 1800);
+
+
+    } catch (error) {
+
+        showMessage(error.message, "error");
+
+    } finally {
+
+        submitBtn.disabled = false;
+
+        submitBtn.textContent =
+            selectedRole === "ADMIN" ? "REGISTER AS ADMIN" :
+            selectedRole === "TUTOR" ? "REGISTER AS TUTOR" :
+            "REGISTER AS STUDENT";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

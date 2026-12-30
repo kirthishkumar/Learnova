@@ -1,0 +1,1431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnova | Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --wine:#5b172b;
+    --burgundy:#76243c;
+    --gold:#d6ae65;
+    --beige:#eadcc5;
+    --cream:#f8f0e4;
+    --dark:#160d12;
+    --glass:rgba(25,13,19,.78);
+    --border:rgba(234,220,197,.15);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:"Times New Roman",serif;
+    color:var(--cream);
+    background:var(--dark);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:url("https://i.pinimg.com/1200x/e9/4c/40/e94c403f8a088572cea1cc3c29dbce31.jpg");
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
+    z-index:-2;
+}
+
+body::after {
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(110deg,
+        rgba(18,8,13,.88),
+        rgba(54,16,29,.66),
+        rgba(18,8,13,.86));
+    z-index:-1;
+    pointer-events:none;
+}
+
+button,input,select,textarea {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position:fixed;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(1400px,96%);
+    height:72px;
+    padding:0 27px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(25,13,19,.82);
+    backdrop-filter:blur(18px);
+    border:1px solid var(--border);
+    border-radius:14px;
+    z-index:1000;
+}
+
+.logo {
+    font-size:31px;
+    font-weight:bold;
+    font-style:italic;
+    color:var(--cream);
+}
+
+.logo span {
+    color:var(--gold);
+}
+
+.nav-right {
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.portal-label {
+    font-family:"DM Sans",sans-serif;
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+.profile-btn {
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    background:var(--wine);
+    color:var(--cream);
+    font-size:16px;
+}
+
+.menu-btn {
+    display:none;
+    border:none;
+    background:transparent;
+    color:var(--cream);
+    font-size:21px;
+}
+
+/* DASHBOARD LAYOUT */
+
+.dashboard-layout {
+    width:min(1400px,96%);
+    margin:auto;
+    padding-top:100px;
+    display:flex;
+    align-items:flex-start;
+    gap:22px;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width:245px;
+    min-width:245px;
+    position:sticky;
+    top:100px;
+    height:calc(100vh - 115px);
+    overflow-y:auto;
+    padding:20px 14px;
+    background:var(--glass);
+    backdrop-filter:blur(18px);
+    border:1px solid var(--border);
+    border-radius:14px;
+}
+
+.sidebar::-webkit-scrollbar {
+    width:4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background:var(--burgundy);
+    border-radius:10px;
+}
+
+.sidebar-label {
+    font-family:"DM Sans",sans-serif;
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:2px;
+    font-weight:700;
+    padding:9px 12px 13px;
+}
+
+.nav-item {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    width:100%;
+    padding:12px 13px;
+    margin-bottom:4px;
+    border:none;
+    border-radius:8px;
+    background:transparent;
+    color:rgba(248,240,228,.75);
+    font-family:"DM Sans",sans-serif;
+    font-size:12px;
+    text-align:left;
+    transition:.25s;
+}
+
+.nav-item i {
+    width:19px;
+    color:var(--gold);
+    font-size:14px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background:rgba(118,36,60,.55);
+    color:var(--cream);
+}
+
+.nav-item.active {
+    border-left:3px solid var(--gold);
+}
+
+.logout {
+    margin-top:12px;
+    color:#e9aaaa;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex:1;
+    min-width:0;
+    padding-bottom:45px;
+}
+
+.section {
+    display:none;
+    animation:fadeIn .3s ease;
+}
+
+.section.active {
+    display:block;
+}
+
+@keyframes fadeIn {
+    from {opacity:0;transform:translateY(8px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.page-heading {
+    margin-bottom:23px;
+}
+
+.page-heading h1 {
+    font-size:35px;
+    font-weight:normal;
+    margin-bottom:7px;
+}
+
+.page-heading h1 span {
+    color:var(--gold);
+}
+
+.page-heading p {
+    font-family:"DM Sans",sans-serif;
+    color:rgba(248,240,228,.65);
+    font-size:12px;
+    line-height:1.7;
+}
+
+/* CARDS */
+
+.stats-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-bottom:20px;
+}
+
+.card {
+    background:rgba(35,15,24,.76);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:19px;
+    backdrop-filter:blur(10px);
+}
+
+.stat-card i {
+    color:var(--gold);
+    font-size:18px;
+    margin-bottom:13px;
+}
+
+.stat-card h2 {
+    font-size:27px;
+    font-weight:normal;
+    margin-bottom:5px;
+}
+
+.stat-card p {
+    font-family:"DM Sans",sans-serif;
+    font-size:11px;
+    color:rgba(248,240,228,.65);
+}
+
+.content-grid {
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:16px;
+    margin-bottom:18px;
+}
+
+.card-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.card-heading h2 {
+    font-size:21px;
+    font-weight:normal;
+}
+
+.card-heading small {
+    font-family:"DM Sans",sans-serif;
+    font-size:10px;
+    color:var(--gold);
+}
+
+.empty-state {
+    padding:28px 12px;
+    text-align:center;
+    color:rgba(248,240,228,.6);
+}
+
+.empty-state i {
+    color:var(--gold);
+    font-size:27px;
+    margin-bottom:13px;
+}
+
+.empty-state h3 {
+    font-size:18px;
+    font-weight:normal;
+    color:var(--cream);
+    margin-bottom:8px;
+}
+
+.empty-state p {
+    font-family:"DM Sans",sans-serif;
+    font-size:11px;
+    line-height:1.7;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    background:var(--gold);
+    color:var(--dark);
+    border:none;
+    border-radius:7px;
+    padding:10px 16px;
+    font-family:"DM Sans",sans-serif;
+    font-size:11px;
+    font-weight:700;
+}
+
+.secondary-btn {
+    background:transparent;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    border-radius:7px;
+    padding:9px 14px;
+    font-family:"DM Sans",sans-serif;
+    font-size:11px;
+}
+
+.danger-btn {
+    background:rgba(160,50,50,.2);
+    color:#efa5a5;
+    border:1px solid rgba(220,100,100,.3);
+    border-radius:6px;
+    padding:7px 10px;
+    font-family:"DM Sans",sans-serif;
+    font-size:10px;
+}
+
+/* TABLE */
+
+.table-container {
+    overflow-x:auto;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:550px;
+    font-family:"DM Sans",sans-serif;
+    font-size:11px;
+}
+
+th {
+    padding:13px 10px;
+    color:var(--gold);
+    text-align:left;
+    border-bottom:1px solid var(--border);
+}
+
+td {
+    padding:13px 10px;
+    border-bottom:1px solid rgba(234,220,197,.09);
+    color:rgba(248,240,228,.82);
+}
+
+.status {
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:10px;
+    background:rgba(214,174,101,.13);
+    color:var(--gold);
+}
+
+.status.approved {
+    background:rgba(100,180,110,.13);
+    color:#a8dbb0;
+}
+
+.status.pending {
+    background:rgba(214,174,101,.13);
+    color:var(--gold);
+}
+
+.status.rejected {
+    background:rgba(200,80,80,.13);
+    color:#e8a2a2;
+}
+
+/* FORMS */
+
+.form-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.field.full {
+    grid-column:1/-1;
+}
+
+.field label {
+    font-family:"DM Sans",sans-serif;
+    color:var(--gold);
+    font-size:11px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width:100%;
+    padding:12px;
+    color:var(--cream);
+    background:rgba(22,13,18,.8);
+    border:1px solid var(--border);
+    border-radius:7px;
+    outline:none;
+    font-family:"DM Sans",sans-serif;
+    font-size:12px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color:var(--gold);
+}
+
+.field textarea {
+    min-height:90px;
+    resize:vertical;
+}
+
+.field select option {
+    background:var(--dark);
+}
+
+/* PROFILE */
+
+.profile-layout {
+    display:grid;
+    grid-template-columns:130px 1fr;
+    gap:22px;
+    align-items:start;
+}
+
+.profile-avatar {
+    width:105px;
+    height:105px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--wine);
+    border:2px solid var(--gold);
+    color:var(--gold);
+    font-size:37px;
+}
+
+.profile-info h2 {
+    font-size:25px;
+    font-weight:normal;
+    margin-bottom:6px;
+}
+
+.profile-info > p {
+    font-family:"DM Sans",sans-serif;
+    color:rgba(248,240,228,.65);
+    font-size:12px;
+    margin-bottom:13px;
+}
+
+.profile-details {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:20px;
+}
+
+.detail {
+    padding:13px;
+    border-radius:8px;
+    background:rgba(22,13,18,.55);
+}
+
+.detail small {
+    display:block;
+    color:var(--gold);
+    font-family:"DM Sans",sans-serif;
+    font-size:10px;
+    margin-bottom:7px;
+}
+
+.detail p {
+    font-size:14px;
+    overflow-wrap:anywhere;
+}
+
+/* MOBILE */
+
+.mobile-overlay {
+    display:none;
+}
+
+@media(max-width:1000px) {
+    .stats-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .content-grid {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:750px) {
+    .navbar {
+        height:65px;
+        padding:0 16px;
+    }
+
+    .logo {
+        font-size:27px;
+    }
+
+    .menu-btn {
+        display:block;
+    }
+
+    .nav-right {
+        gap:12px;
+    }
+
+    .portal-label {
+        font-size:9px;
+    }
+
+    .dashboard-layout {
+        padding-top:92px;
+        width:94%;
+    }
+
+    .sidebar {
+        position:fixed;
+        top:0;
+        left:0;
+        height:100vh;
+        width:270px;
+        min-width:270px;
+        border-radius:0 14px 14px 0;
+        z-index:1200;
+        transform:translateX(-110%);
+        transition:.3s ease;
+        padding-top:85px;
+    }
+
+    .sidebar.open {
+        transform:translateX(0);
+    }
+
+    .mobile-overlay.show {
+        display:block;
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.65);
+        z-index:1100;
+    }
+
+    .main-content {
+        width:100%;
+    }
+
+    .page-heading h1 {
+        font-size:30px;
+    }
+}
+
+@media(max-width:480px) {
+    .stats-grid {
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .card {
+        padding:15px;
+    }
+
+    .stat-card h2 {
+        font-size:23px;
+    }
+
+    .form-grid,
+    .profile-details,
+    .profile-layout {
+        grid-template-columns:1fr;
+    }
+
+    .page-heading h1 {
+        font-size:27px;
+    }
+
+    .profile-avatar {
+        width:85px;
+        height:85px;
+        font-size:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <button class="menu-btn" onclick="toggleSidebar()">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="logo">Learnova<span>.</span></div>
+
+    <div class="nav-right">
+        <span class="portal-label">ADMIN PORTAL</span>
+        <button class="profile-btn" onclick="showSection('profile')">
+            <i class="fa-solid fa-user-shield"></i>
+        </button>
+    </div>
+
+</header>
+
+<div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="dashboard-layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-label">ADMIN MENU</div>
+
+    <button class="nav-item active" onclick="showSection('overview',this)">
+        <i class="fa-solid fa-house"></i> Overview
+    </button>
+
+    <button class="nav-item" onclick="showSection('students',this)">
+        <i class="fa-solid fa-user-graduate"></i> Manage Students
+    </button>
+
+    <button class="nav-item" onclick="showSection('tutors',this)">
+        <i class="fa-solid fa-chalkboard-user"></i> Manage Tutors
+    </button>
+
+    <button class="nav-item" onclick="showSection('verification',this)">
+        <i class="fa-solid fa-user-check"></i> Tutor Verification
+    </button>
+
+    <button class="nav-item" onclick="showSection('tests',this)">
+        <i class="fa-solid fa-file-circle-check"></i> Skill Tests
+    </button>
+
+    <button class="nav-item" onclick="showSection('courses',this)">
+        <i class="fa-solid fa-book-open"></i> Courses
+    </button>
+
+    <button class="nav-item" onclick="showSection('sessions',this)">
+        <i class="fa-solid fa-calendar-days"></i> Sessions
+    </button>
+
+    <button class="nav-item" onclick="showSection('reports',this)">
+        <i class="fa-solid fa-flag"></i> Complaints & Reports
+    </button>
+
+    <button class="nav-item" onclick="showSection('leaderboard',this)">
+        <i class="fa-solid fa-ranking-star"></i> Leaderboard
+    </button>
+
+    <div class="sidebar-label" style="margin-top:18px;">ACCOUNT</div>
+
+    <button class="nav-item" onclick="showSection('profile',this)">
+        <i class="fa-solid fa-user"></i> My Profile
+    </button>
+
+    <button class="nav-item" onclick="showSection('settings',this)">
+        <i class="fa-solid fa-gear"></i> Settings
+    </button>
+
+    <button class="nav-item logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </button>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+<!-- OVERVIEW -->
+
+<section class="section active" id="overview">
+
+    <div class="page-heading">
+        <h1>Welcome, <span id="welcomeName">Admin</span>!</h1>
+        <p>Manage the Learnova community and keep the learning experience running smoothly.</p>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="card stat-card">
+            <i class="fa-solid fa-user-graduate"></i>
+            <h2>—</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="card stat-card">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <h2>—</h2>
+            <p>Total Tutors</p>
+        </div>
+
+        <div class="card stat-card">
+            <i class="fa-solid fa-book-open"></i>
+            <h2>—</h2>
+            <p>Active Courses</p>
+        </div>
+
+        <div class="card stat-card">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h2>—</h2>
+            <p>Learning Sessions</p>
+        </div>
+
+    </div>
+
+    <div class="content-grid">
+
+        <div class="card">
+            <div class="card-heading">
+                <h2>Platform Activity</h2>
+                <small>OVERVIEW</small>
+            </div>
+
+            <div class="empty-state">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Activity will appear here</h3>
+                <p>Platform activity will be displayed using actual backend data.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-heading">
+                <h2>Admin Tasks</h2>
+                <small>QUICK ACCESS</small>
+            </div>
+
+            <button class="nav-item" onclick="showSection('verification')">
+                <i class="fa-solid fa-user-check"></i>
+                Review Tutor Applications
+            </button>
+
+            <button class="nav-item" onclick="showSection('students')">
+                <i class="fa-solid fa-users"></i>
+                Manage Students
+            </button>
+
+            <button class="nav-item" onclick="showSection('reports')">
+                <i class="fa-solid fa-flag"></i>
+                Review Reports
+            </button>
+
+            <button class="nav-item" onclick="showSection('courses')">
+                <i class="fa-solid fa-book"></i>
+                Manage Courses
+            </button>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <div class="card-heading">
+            <h2>Recent Activities</h2>
+            <small>PLATFORM UPDATES</small>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <h3>No recent activities available</h3>
+            <p>Recent platform updates will appear here when backend integration is complete.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- STUDENTS -->
+
+<section class="section" id="students">
+
+    <div class="page-heading">
+        <h1>Manage <span>Students</span></h1>
+        <p>View and manage student accounts registered on Learnova.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="card-heading">
+            <h2>Student Directory</h2>
+            <small>STUDENT RECORDS</small>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>College</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+                    <tr>
+                        <td colspan="5">Student records will appear here after backend connection.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TUTORS -->
+
+<section class="section" id="tutors">
+
+    <div class="page-heading">
+        <h1>Manage <span>Tutors</span></h1>
+        <p>View tutor accounts, teaching skills and verification status.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="card-heading">
+            <h2>Tutor Directory</h2>
+            <small>TUTOR RECORDS</small>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Skills</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tutorTable">
+                    <tr>
+                        <td colspan="5">Tutor records will appear here after backend connection.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- VERIFICATION -->
+
+<section class="section" id="verification">
+
+    <div class="page-heading">
+        <h1>Tutor <span>Verification</span></h1>
+        <p>Review tutor applications and verify their teaching skills.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="card-heading">
+            <h2>Pending Applications</h2>
+            <small>VERIFICATION CENTRE</small>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-user-shield"></i>
+            <h3>No applications loaded</h3>
+            <p>Applications will appear here when tutors register and complete their skill assessments.</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-heading">
+            <h2>Verification Process</h2>
+            <small>APPROVAL FLOW</small>
+        </div>
+
+        <div class="empty-state">
+            <p>01 — Tutor submits registration and skills.</p>
+            <p>02 — Tutor completes the skill assessment.</p>
+            <p>03 — Admin reviews the application and results.</p>
+            <p>04 — Admin approves or rejects the tutor.</p>
+            <p>05 — Approved tutors receive teaching access.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILL TESTS -->
+
+<section class="section" id="tests">
+
+    <div class="page-heading">
+        <h1>Skill <span>Tests</span></h1>
+        <p>Create and manage assessments for tutor skill verification.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="card-heading">
+            <h2>Create Assessment</h2>
+            <small>NEW SKILL TEST</small>
+        </div>
+
+        <form id="testForm" class="form-grid">
+
+            <div class="field">
+                <label>Test Name</label>
+                <input type="text" id="testName" placeholder="Enter test name" required>
+            </div>
+
+            <div class="field">
+                <label>Subject</label>
+                <input type="text" id="testSubject" placeholder="Enter subject" required>
+            </div>
+
+            <div class="field">
+                <label>Difficulty</label>
+                <select id="testLevel" required>
+                    <option value="">Select difficulty</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Duration in Minutes</label>
+                <input type="number" id="testDuration" min="1" placeholder="Enter duration" required>
+            </div>
+
+            <div class="field full">
+                <button class="primary-btn" type="submit">Create Assessment</button>
+            </div>
+
+        </form>
+
+        <p id="testMessage" style="font:11px 'DM Sans',sans-serif;color:var(--gold);margin-top:14px;"></p>
+
+    </div>
+
+    <div class="card">
+        <div class="card-heading">
+            <h2>Created Assessments</h2>
+            <small>TEST DIRECTORY</small>
+        </div>
+
+        <div id="testList" class="empty-state">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <h3>No assessments created</h3>
+            <p>Your assessment previews will appear here.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- COURSES -->
+
+<section class="section" id="courses">
+
+    <div class="page-heading">
+        <h1>Course <span>Management</span></h1>
+        <p>Manage the courses and learning opportunities available to students.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="card-heading">
+            <h2>Add New Course</h2>
+            <small>COURSE CREATION</small>
+        </div>
+
+        <form id="courseForm" class="form-grid">
+
+            <div class="field">
+                <label>Course Name</label>
+                <input id="courseName" type="text" placeholder="Course name" required>
+            </div>
+
+            <div class="field">
+                <label>Category</label>
+                <input id="courseCategory" type="text" placeholder="Course category" required>
+            </div>
+
+            <div class="field">
+                <label>Level</label>
+                <select id="courseLevel" required>
+                    <option value="">Select level</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Coin Cost</label>
+                <input id="courseCost" type="number" min="0" placeholder="Course coin cost" required>
+            </div>
+
+            <div class="field full">
+                <label>Description</label>
+                <textarea id="courseDescription" placeholder="Enter course description"></textarea>
+            </div>
+
+            <div class="field full">
+                <button class="primary-btn" type="submit">Add Course</button>
+            </div>
+
+        </form>
+
+        <p id="courseMessage" style="font:11px 'DM Sans',sans-serif;color:var(--gold);margin-top:14px;"></p>
+
+    </div>
+
+    <div class="card">
+        <div class="card-heading">
+            <h2>Available Courses</h2>
+            <small>COURSE DIRECTORY</small>
+        </div>
+
+        <div id="courseList" class="empty-state">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>No courses added yet</h3>
+            <p>Course previews will appear here.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- SESSIONS -->
+
+<section class="section" id="sessions">
+
+    <div class="page-heading">
+        <h1>Session <span>Management</span></h1>
+        <p>Monitor the learning sessions scheduled between students and tutors.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="card-heading">
+            <h2>Session Records</h2>
+            <small>SESSION MANAGEMENT</small>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h3>No session records loaded</h3>
+            <p>Scheduled, completed and cancelled sessions will appear here after backend integration.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REPORTS -->
+
+<section class="section" id="reports">
+
+    <div class="page-heading">
+        <h1>Complaints & <span>Reports</span></h1>
+        <p>Review user complaints and maintain a safe learning environment.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="card-heading">
+            <h2>Reported Issues</h2>
+            <small>ADMIN REVIEW</small>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>No reports loaded</h3>
+            <p>Submitted complaints and reports will appear here after backend integration.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LEADERBOARD -->
+
+<section class="section" id="leaderboard">
+
+    <div class="page-heading">
+        <h1>Learnova <span>Leaderboard</span></h1>
+        <p>Monitor learning activity, XP and community rankings.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="card-heading">
+            <h2>Community Rankings</h2>
+            <small>XP & ACHIEVEMENTS</small>
+        </div>
+
+        <div class="empty-state">
+            <i class="fa-solid fa-ranking-star"></i>
+            <h3>Leaderboard data not available</h3>
+            <p>Rankings will be displayed using actual student learning activity.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section class="section" id="profile">
+
+    <div class="page-heading">
+        <h1>Admin <span>Profile</span></h1>
+        <p>View your administrator account information.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="profile-layout">
+
+            <div class="profile-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div class="profile-info">
+
+                <h2 id="adminName">Administrator</h2>
+                <p id="adminEmail">Admin account</p>
+
+                <span class="status approved">ADMIN</span>
+
+                <div class="profile-details">
+
+                    <div class="detail">
+                        <small>FULL NAME</small>
+                        <p id="profileName">—</p>
+                    </div>
+
+                    <div class="detail">
+                        <small>EMAIL ADDRESS</small>
+                        <p id="profileEmail">—</p>
+                    </div>
+
+                    <div class="detail">
+                        <small>ROLE</small>
+                        <p>Administrator</p>
+                    </div>
+
+                    <div class="detail">
+                        <small>PORTAL</small>
+                        <p>Learnova Admin</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section class="section" id="settings">
+
+    <div class="page-heading">
+        <h1>Account <span>Settings</span></h1>
+        <p>Manage your administrator account preferences.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="card-heading">
+            <h2>Account Information</h2>
+            <small>ACCOUNT</small>
+        </div>
+
+        <button class="nav-item" onclick="showSection('profile')">
+            <i class="fa-solid fa-user"></i>
+            View Admin Profile
+        </button>
+
+        <button class="nav-item logout" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout from Learnova
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+</div>
+
+<script>
+
+// SECTION NAVIGATION
+
+function showSection(sectionId, clickedButton) {
+
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    const target = document.getElementById(sectionId);
+
+    if (target) {
+        target.classList.add("active");
+    }
+
+    document.querySelectorAll(".sidebar .nav-item").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    if (clickedButton) {
+        clickedButton.classList.add("active");
+    } else {
+        const matchingButton = document.querySelector(
+            `.sidebar .nav-item[onclick*="'${sectionId}'"]`
+        );
+
+        if (matchingButton) {
+            matchingButton.classList.add("active");
+        }
+    }
+
+    closeSidebar();
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// MOBILE SIDEBAR
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("overlay").classList.remove("show");
+}
+
+// LOAD ADMIN PROFILE
+
+function loadAdmin() {
+
+    let admin = {};
+
+    try {
+        admin = JSON.parse(
+            localStorage.getItem("learnovaAdminUser") || "{}"
+        );
+    } catch (error) {
+        admin = {};
+    }
+
+    const name = admin.fullName || admin.name || "Administrator";
+    const email = admin.email || "Admin account";
+
+    document.getElementById("welcomeName").textContent = name;
+    document.getElementById("adminName").textContent = name;
+    document.getElementById("adminEmail").textContent = email;
+    document.getElementById("profileName").textContent = name;
+    document.getElementById("profileEmail").textContent = email;
+}
+
+loadAdmin();
+
+// CREATE TEST PREVIEW
+
+document.getElementById("testForm").addEventListener("submit",function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("testName").value.trim();
+    const subject = document.getElementById("testSubject").value.trim();
+    const level = document.getElementById("testLevel").value;
+    const duration = document.getElementById("testDuration").value;
+
+    const card = document.createElement("div");
+    card.style.cssText =
+        "padding:15px;margin-top:12px;border:1px solid var(--border);border-radius:9px;background:rgba(22,13,18,.6)";
+
+    const heading = document.createElement("h3");
+    heading.style.cssText = "font-weight:normal;margin-bottom:8px";
+    heading.textContent = name;
+
+    const details = document.createElement("p");
+    details.style.cssText = "font:11px 'DM Sans',sans-serif;color:var(--gold)";
+    details.textContent = subject + " | " + level + " | " + duration + " minutes";
+
+    card.append(heading,details);
+
+    const list = document.getElementById("testList");
+    list.innerHTML = "";
+    list.appendChild(card);
+
+    document.getElementById("testMessage").textContent =
+        "Assessment preview created. Permanent saving requires backend integration.";
+
+    this.reset();
+});
+
+// CREATE COURSE PREVIEW
+
+document.getElementById("courseForm").addEventListener("submit",function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("courseName").value.trim();
+    const category = document.getElementById("courseCategory").value.trim();
+    const level = document.getElementById("courseLevel").value;
+    const cost = document.getElementById("courseCost").value;
+    const description = document.getElementById("courseDescription").value.trim();
+
+    const card = document.createElement("div");
+    card.style.cssText =
+        "padding:15px;margin-top:12px;border:1px solid var(--border);border-radius:9px;background:rgba(22,13,18,.6)";
+
+    const heading = document.createElement("h3");
+    heading.style.cssText = "font-weight:normal;margin-bottom:8px";
+    heading.textContent = name;
+
+    const details = document.createElement("p");
+    details.style.cssText = "font:11px 'DM Sans',sans-serif;color:var(--gold)";
+    details.textContent = category + " | " + level + " | " + cost + " coins";
+
+    const descriptionText = document.createElement("p");
+    descriptionText.style.cssText =
+        "font:11px 'DM Sans',sans-serif;color:rgba(248,240,228,.7);margin-top:8px";
+    descriptionText.textContent = description || "No description provided.";
+
+    card.append(heading,details,descriptionText);
+
+    const list = document.getElementById("courseList");
+    list.innerHTML = "";
+    list.appendChild(card);
+
+    document.getElementById("courseMessage").textContent =
+        "Course preview created. Permanent saving requires backend integration.";
+
+    this.reset();
+});
+
+// LOGOUT
+
+function logout() {
+
+    localStorage.removeItem("learnovaAdminToken");
+    localStorage.removeItem("learnovaAdminUser");
+
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>
